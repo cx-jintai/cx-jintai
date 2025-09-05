@@ -1,0 +1,11 @@
+# render.yaml 用于在Render平台一键部署翰之辉创作系统
+services:
+  - type: web
+    name: hanzhihui-creation-system
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
